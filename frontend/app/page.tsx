@@ -49,7 +49,7 @@ export default function Home() {
 
         {/* Right Side - Element Details Panel (Desktop) */}
         {!isMobile && (
-          <aside className="w-64 flex-shrink-0 border-l bg-card overflow-hidden">
+          <aside className="w-82 flex-shrink-0 border-l bg-card overflow-hidden">
             <ElementDetails
               element={selectedElement}
               isOpen={!!selectedElement}

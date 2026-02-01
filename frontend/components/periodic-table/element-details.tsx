@@ -24,7 +24,7 @@ export function ElementDetails({
         <div className="flex items-start justify-between">
           <div className="flex-1">
             {/* Element Title */}
-            <h2 className="text-2xl md:text-3xl font-bold">
+            <h2 className="text-2xl md:text-3xl font-medium">
               {element.name}{' '}
               <span className="text-muted-foreground">
                 ({element.symbol})

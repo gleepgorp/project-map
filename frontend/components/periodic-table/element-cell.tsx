@@ -12,6 +12,7 @@ export function ElementCell({
   category,
   atomicMass,
   variant = 'default',
+  cellSize = 64,
   isSelected = false,
   isDisabled = false,
   isHighlighted = false,
@@ -23,6 +24,25 @@ export function ElementCell({
   locked = false,
 }: ElementCellProps & { atomicMass?: number }) {
   const colors = getElementColors(category);
+
+  /**
+   * Calculate responsive font sizes based on cell size
+   * Maintains proportions relative to default 64px cell
+   */
+  const scale = cellSize / 64;
+  const fontSize = {
+    atomicNumber: Math.round(9 * scale),
+    atomicMass: Math.round(8 * scale),
+    symbol: Math.round(30 * scale),
+    name: Math.round(9 * scale),
+  };
+
+  const spacing = {
+    padding: Math.round(4 * scale),
+    paddingSmall: Math.round(6 * scale),
+  };
+
+  const iconSize = Math.round(42 * scale);
 
   const handleClick = () => {
     if (!isDisabled && !locked && onClick) {
@@ -61,21 +81,25 @@ export function ElementCell({
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       disabled={isDisabled}
+      style={{
+        width: `${cellSize}px`,
+        height: `${cellSize}px`,
+      }}
       className={cn(
         // Base styles - relative for absolute children, centered content
         'relative flex items-center justify-center',
         'transition-all duration-150',
         'rounded-md',
-        'w-[64px] h-[64px]',
 
         // Solid category background
         colors.bg,
 
         // Hover states
-        'hover:brightness-110 hover:shadow-lg',
+        'hover:brightness-110 hover:shadow-lg hover:scale-125 hover:z-50',
+
 
         // Selected state
-        isSelected && 'ring-2 ring-white/80 brightness-125',
+        isSelected && 'ring-2 ring-white/80 brightness-125 outline',
 
         // States
         isDisabled && 'opacity-50 cursor-not-allowed hover:brightness-100',
@@ -89,19 +113,38 @@ export function ElementCell({
       )}
     >
       {/* Atomic Number - Absolute top-left, doesn't affect layout */}
-      <span className={cn('absolute top-1 left-1.5 font-medium text-[9px]', colors.text)}>
+      <span
+        className={cn('absolute font-medium', colors.text)}
+        style={{
+          top: `${spacing.padding}px`,
+          left: `${spacing.paddingSmall}px`,
+          fontSize: `${fontSize.atomicNumber}px`,
+        }}
+      >
         {atomicNumber}
       </span>
 
       {/* Atomic Mass - Absolute top-right (only in detailed mode) */}
       {atomicMass && variant === 'detailed' && (
-        <span className={cn('absolute top-1 right-1.5 font-normal text-[8px] opacity-80', colors.text)}>
+        <span
+          className={cn('absolute font-normal opacity-80', colors.text)}
+          style={{
+            top: `${spacing.padding}px`,
+            right: `${spacing.paddingSmall}px`,
+            fontSize: `${fontSize.atomicMass}px`,
+          }}
+        >
           {atomicMass.toFixed(atomicMass < 100 ? 3 : 2)}
         </span>
       )}
 
       {/* Symbol - Centered in cell */}
-      <span className={cn('leading-none text-3xl', colors.text)}>
+      <span
+        className={cn('leading-none', colors.text)}
+        style={{
+          fontSize: `${fontSize.symbol}px`,
+        }}
+      >
         {symbol}
       </span>
 
@@ -109,11 +152,15 @@ export function ElementCell({
       {variant !== 'compact' && (
         <span
           className={cn(
-            'absolute bottom-1 left-0 right-0 text-center truncate px-1',
-            'text-[9px] leading-tight',
-            colors.text,
-            'opacity-90'
+            'absolute bottom-0 left-0 right-0 text-center truncate leading-tight opacity-90',
+            colors.text
           )}
+          style={{
+            fontSize: `${fontSize.name}px`,
+            paddingLeft: `${spacing.padding}px`,
+            paddingRight: `${spacing.padding}px`,
+            paddingBottom: `${spacing.padding}px`,
+          }}
         >
           {name}
         </span>
@@ -122,14 +169,26 @@ export function ElementCell({
       {/* Correct checkmark overlay */}
       {isCorrect && (
         <div className="absolute inset-0 bg-green-500/20 flex items-center justify-center rounded-md">
-          <Check className="h-6 w-6 text-green-300 drop-shadow" />
+          <Check
+            className="text-green-300 drop-shadow"
+            style={{
+              width: `${iconSize}px`,
+              height: `${iconSize}px`,
+            }}
+          />
         </div>
       )}
 
       {/* Incorrect X overlay */}
       {isIncorrect && (
         <div className="absolute inset-0 bg-red-500/20 flex items-center justify-center rounded-md">
-          <X className="h-6 w-6 text-red-300 drop-shadow" />
+          <X
+            className="text-red-500 drop-shadow"
+            style={{
+              width: `${iconSize}px`,
+              height: `${iconSize}px`,
+            }}
+          />
         </div>
       )}
     </button>

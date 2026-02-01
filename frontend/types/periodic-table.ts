@@ -47,6 +47,7 @@ export interface ElementCellProps {
 
   // Visual Customization
   variant?: 'default' | 'compact' | 'detailed';
+  cellSize?: number; // Size of the cell in pixels (default: 64)
 
   // Interaction States
   isSelected?: boolean;
