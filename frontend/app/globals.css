@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Project Map Custom Colors */
+  --color-project-map-primary: var(--project-map-primary);
+  --color-project-map-primary-hover: var(--project-map-primary-hover);
+  --color-project-map-primary-light: var(--project-map-primary-light);
+  --color-project-map-secondary: var(--project-map-secondary);
+  --color-project-map-secondary-light: var(--project-map-secondary-light);
+  --color-project-map-surface: var(--project-map-surface);
+  --color-project-map-surface-hover: var(--project-map-surface-hover);
+  --color-project-map-success: var(--project-map-success);
+  --color-project-map-warning: var(--project-map-warning);
+}
+
+:root {
+  /* Small border radius */
+  --radius: 0.375rem;
+
+  /* Light Mode - Zinc Base */
+  --background: #ffffff;
+  --foreground: #18181b; /* zinc-900 */
+  --card: #ffffff;
+  --card-foreground: #18181b; /* zinc-900 */
+  --popover: #ffffff;
+  --popover-foreground: #18181b; /* zinc-900 */
+
+  /* Primary - Blue Theme */
+  --primary: #3b82f6; /* blue-500 */
+  --primary-foreground: #fafafa; /* zinc-50 */
+
+  /* Secondary - Zinc */
+  --secondary: #f4f4f5; /* zinc-100 */
+  --secondary-foreground: #18181b; /* zinc-900 */
+
+  /* Muted - Zinc */
+  --muted: #f4f4f5; /* zinc-100 */
+  --muted-foreground: #71717a; /* zinc-500 */
+
+  /* Accent - Zinc */
+  --accent: #f4f4f5; /* zinc-100 */
+  --accent-foreground: #18181b; /* zinc-900 */
+
+  /* Destructive */
+  --destructive: #ef4444; /* red-500 */
+
+  /* Borders - Zinc */
+  --border: #e4e4e7; /* zinc-200 */
+  --input: #e4e4e7; /* zinc-200 */
+  --ring: #3b82f6; /* blue-500 */
+
+  /* Charts - Blue Theme */
+  --chart-1: #3b82f6; /* blue-500 */
+  --chart-2: #8b5cf6; /* violet-500 */
+  --chart-3: #10b981; /* emerald-500 */
+  --chart-4: #f59e0b; /* amber-500 */
+  --chart-5: #ef4444; /* red-500 */
+
+  /* Sidebar - Zinc Base */
+  --sidebar: #fafafa; /* zinc-50 */
+  --sidebar-foreground: #18181b; /* zinc-900 */
+  --sidebar-primary: #3b82f6; /* blue-500 */
+  --sidebar-primary-foreground: #fafafa; /* zinc-50 */
+  --sidebar-accent: #f4f4f5; /* zinc-100 */
+  --sidebar-accent-foreground: #18181b; /* zinc-900 */
+  --sidebar-border: #e4e4e7; /* zinc-200 */
+  --sidebar-ring: #3b82f6; /* blue-500 */
+
+  /* Project Map Brand - Light Mode */
+  --project-map-primary: #3b82f6; /* blue-500 */
+  --project-map-primary-hover: #2563eb; /* blue-600 */
+  --project-map-primary-light: #eff6ff; /* blue-50 */
+  --project-map-secondary: #10b981; /* emerald-500 */
+  --project-map-secondary-light: #d1fae5; /* emerald-100 */
+  --project-map-surface: #fafafa; /* zinc-50 */
+  --project-map-surface-hover: #f4f4f5; /* zinc-100 */
+  --project-map-success: #10b981; /* emerald-500 */
+  --project-map-warning: #f59e0b; /* amber-500 */
+}
+
+/* Dark Theme - Zinc + Blue */
+.dark {
+  /* Dark Mode - Zinc Base with deep background */
+  --background: #09090b; /* zinc-950 */
+  --foreground: #fafafa; /* zinc-50 */
+
+  /* Cards - Slightly lighter than background */
+  --card: #18181b; /* zinc-900 */
+  --card-foreground: #fafafa; /* zinc-50 */
+  --popover: #18181b; /* zinc-900 */
+  --popover-foreground: #fafafa; /* zinc-50 */
+
+  /* Primary - Blue Theme (lighter for dark mode) */
+  --primary: #2b7fff; /* blue-600 */
+  --primary-foreground: #fafafa; /* zinc-50 */
+
+  /* Secondary - Zinc */
+  --secondary: #27272a; /* zinc-800 */
+  --secondary-foreground: #fafafa; /* zinc-50 */
+
+  /* Muted - Zinc */
+  --muted: #27272a; /* zinc-800 */
+  --muted-foreground: #a1a1aa; /* zinc-400 */
+
+  /* Accent - Zinc */
+  --accent: #27272a; /* zinc-800 */
+  --accent-foreground: #fafafa; /* zinc-50 */
+
+  /* Destructive */
+  --destructive: #f87171; /* red-400 */
+
+  /* Borders - Zinc */
+  --border: #27272a; /* zinc-800 */
+  --input: #27272a; /* zinc-800 */
+  --ring: #60a5fa; /* blue-400 */
+
+  /* Charts - Lighter for dark mode */
+  --chart-1: #60a5fa; /* blue-400 */
+  --chart-2: #a78bfa; /* violet-400 */
+  --chart-3: #34d399; /* emerald-400 */
+  --chart-4: #fbbf24; /* amber-400 */
+  --chart-5: #f87171; /* red-400 */
+
+  /* Sidebar - Zinc */
+  --sidebar: #09090b; /* zinc-950 */
+  --sidebar-foreground: #fafafa; /* zinc-50 */
+  --sidebar-primary: #60a5fa; /* blue-400 */
+  --sidebar-primary-foreground: #18181b; /* zinc-900 */
+  --sidebar-accent: #18181b; /* zinc-900 */
+  --sidebar-accent-foreground: #fafafa; /* zinc-50 */
+  --sidebar-border: #27272a; /* zinc-800 */
+  --sidebar-ring: #60a5fa; /* blue-400 */
+
+  /* Project Map Brand - Dark Mode */
+  --project-map-primary: #60a5fa; /* blue-400 */
+  --project-map-primary-hover: #93c5fd; /* blue-300 */
+  --project-map-primary-light: rgba(96, 165, 250, 0.1); /* blue-400 with opacity */
+  --project-map-secondary: #34d399; /* emerald-400 */
+  --project-map-secondary-light: rgba(52, 211, 153, 0.1); /* emerald-400 with opacity */
+  --project-map-surface: #18181b; /* zinc-900 */
+  --project-map-surface-hover: #27272a; /* zinc-800 */
+  --project-map-success: #34d399; /* emerald-400 */
+  --project-map-warning: #fbbf24; /* amber-400 */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

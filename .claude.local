@@ -1,0 +1,241 @@
+# .claude.local
+
+Local development guidelines and project-specific context for Claude Code.
+
+## Project Context
+
+This is a **Puzzle-Based Periodic Table Game** - an educational intervention designed for Grade 9 Chemistry students as part of an action research study.
+
+### Research Goals
+1. Increase learner engagement in chemistry
+2. Improve understanding of periodic table concepts
+3. Enhance student motivation and participation
+4. Collect data on learning effectiveness
+
+## Tech Stack (Confirmed)
+
+### Frontend
+- Next.js 16 (App Router)
+- React 19
+- TanStack Query for data fetching
+- Tailwind CSS v4 + ShadCN UI
+- TypeScript (strict mode)
+
+### Backend
+- NestJS (modular architecture)
+- Drizzle ORM
+- PostgreSQL via Supabase
+- TypeScript (strict mode)
+
+### Infrastructure
+- Supabase: Database + Authentication
+- pnpm: Package manager
+- Ports: Frontend (3000), Backend (3001)
+
+## Development Workflow
+
+### Before Starting Work
+1. Understand the educational context - this is for 14-15 year old students
+2. Consider accessibility (WCAG 2.1 AA minimum)
+3. Keep game mechanics simple and intuitive
+4. All chemistry content must be accurate
+
+### Component Development (Frontend)
+1. **Always check ShadCN first** - Use existing UI components
+2. Game components go in `components/game/`
+3. Reusable components go in `components/shared/`
+4. Use TypeScript interfaces for all props
+5. Test interactive elements thoroughly
+
+### API Development (Backend)
+1. **Swagger docs are mandatory** for all endpoints
+2. Use DTOs with class-validator
+3. Implement proper error handling
+4. Consider rate limiting for student-facing endpoints
+5. Log important game events (session start, completion, scores)
+
+### Database Practices
+- **Never run `pnpm db:push` yourself** - Always ask user
+- Run `pnpm db:generate` to create migrations
+- Review generated migrations before asking user to apply
+- Use meaningful table and column names
+- Add indexes for frequently queried fields
+
+### Testing Approach
+- **TDD when possible** - Especially for game logic
+- Test scoring calculations thoroughly
+- Mock Supabase calls in tests
+- Test edge cases (timeouts, invalid inputs)
+- Accessibility testing for UI components
+
+## Project-Specific Guidelines
+
+### Game Logic
+- **Scoring must be fair and consistent**
+- Difficulty progression should be gradual
+- Provide educational hints, not just "wrong" feedback
+- Track enough data for teacher insights without being invasive
+- Save progress frequently to avoid student frustration
+
+### Educational Content
+- **118 elements** in periodic table
+- Element data includes: symbol, name, atomic number, group, period, category
+- Categories: Metals, Metalloids, Non-metals (color-coded)
+- Questions should align with Grade 9 curriculum
+- Use age-appropriate language
+
+### UI/UX Priorities
+1. **Visual clarity** - Color-coding must be consistent
+2. **Immediate feedback** - Students need instant validation
+3. **Mobile responsive** - Works on tablets and smart TVs
+4. **Low cognitive load** - Don't overwhelm with too many choices
+5. **Motivating** - Use positive reinforcement (stars, achievements)
+
+### Privacy & Data
+- **Student data privacy is critical**
+- Collect only necessary data
+- No PII without consent
+- Provide data export for teachers
+- Allow students to delete their data
+- Role-based access control (student vs teacher)
+
+## Common Tasks
+
+### Adding a New Game Feature
+1. Define game mechanic clearly
+2. Create TypeScript types in `types/game.ts`
+3. Build UI components with ShadCN base
+4. Create API endpoints in backend
+5. Write TanStack Query hooks
+6. Test with different difficulty levels
+7. Verify mobile responsiveness
+
+### Adding Periodic Table Data
+1. Update `elements` table schema if needed
+2. Prepare data in correct format (118 elements)
+3. Create seed script or migration
+4. Validate data accuracy (double-check atomic numbers)
+5. Ask user to run migration
+
+### Adding Teacher Dashboard Feature
+1. Verify role-based access control
+2. Create aggregation queries (performance metrics)
+3. Build data visualization components
+4. Export functionality (CSV/PDF)
+5. Test with sample student data
+
+## File Naming Conventions
+
+### Frontend
+- Components: PascalCase (`PeriodicTable.tsx`)
+- Hooks: camelCase with `use-` prefix (`use-game-session.ts`)
+- Utils: camelCase (`calculate-score.ts`)
+- Types: camelCase (`periodic-table.ts`)
+
+### Backend
+- Modules: kebab-case folders (`game-session/`)
+- Controllers: kebab-case (`game-session.controller.ts`)
+- Services: kebab-case (`game-session.service.ts`)
+- DTOs: PascalCase classes (`CreateGameSessionDto`)
+
+## Environment Setup Checklist
+
+### Frontend (.env.local)
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3001
+NEXT_PUBLIC_SUPABASE_URL=https://[project].supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=[key]
+```
+
+### Backend (.env)
+```env
+DATABASE_URL=postgresql://postgres:[password]@db.[project].supabase.co:5432/postgres
+PORT=3001
+NODE_ENV=development
+JWT_SECRET=[random-string]
+```
+
+## Common Pitfalls to Avoid
+
+1. **Don't overcomplicate the game** - Keep it simple for 14-year-olds
+2. **Don't store sensitive student data** - Privacy first
+3. **Don't use generic error messages** - Be educational, not technical
+4. **Don't skip accessibility** - Many students may have needs
+5. **Don't hardcode element data** - Use database for flexibility
+6. **Don't forget mobile testing** - Many schools use tablets
+7. **Don't run database migrations yourself** - Always ask user
+
+## Performance Considerations
+
+### Frontend
+- Lazy load periodic table data if large
+- Optimize images (periodic table visuals)
+- Use React.memo for heavy game components
+- Cache element data client-side
+- Minimize re-renders during gameplay
+
+### Backend
+- Index frequently queried fields (user_id, session_id)
+- Use connection pooling (Supabase handles this)
+- Batch insert game events
+- Cache periodic table reference data
+- Rate limit to prevent abuse
+
+## Accessibility Requirements
+
+- **Keyboard navigation** - All game features accessible via keyboard
+- **Screen reader support** - Proper ARIA labels
+- **Color blind friendly** - Don't rely solely on color
+- **Sufficient contrast** - WCAG AA minimum
+- **Focus indicators** - Clear visual focus states
+- **Text alternatives** - Alt text for all images
+
+## Questions to Ask User
+
+Before implementing major features:
+- What curriculum standards should this align with?
+- What metrics are most important for teachers?
+- How will this be deployed (school network, internet access)?
+- Any specific chemistry concepts to focus on?
+- Target completion time per game session?
+- Maximum number of students per teacher account?
+
+## Resources & References
+
+### Chemistry Education
+- IUPAC Periodic Table (official reference)
+- Grade 9 Chemistry curriculum standards
+- Age-appropriate chemistry terminology
+
+### Development
+- [Next.js App Router](https://nextjs.org/docs/app)
+- [TanStack Query](https://tanstack.com/query/latest)
+- [Drizzle ORM](https://orm.drizzle.team)
+- [ShadCN Components](https://ui.shadcn.com)
+- [WCAG Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+
+### Testing
+- Jest documentation
+- React Testing Library
+- Accessibility testing tools (axe, WAVE)
+
+## Current Project Status
+
+### Completed
+- [x] Next.js frontend setup
+- [x] NestJS backend setup
+- [x] Drizzle ORM configuration
+- [x] Basic project structure
+
+### In Progress
+- [ ] User authentication (Supabase Auth)
+- [ ] Database schema design
+- [ ] Periodic table data setup
+
+### Planned
+- [ ] Game interface components
+- [ ] Puzzle mechanics
+- [ ] Scoring system
+- [ ] Progress tracking
+- [ ] Teacher dashboard
+- [ ] Testing with students
